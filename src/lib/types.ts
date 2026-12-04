@@ -41,8 +41,8 @@ export interface VendorListItem {
   vendor_category: string;
   is_company: boolean;
   company_type: string | null;
-  machine_count: number;
-  has_skills: boolean;
+  machine_count?: number;
+  has_skills?: boolean;
   onboarding_step: string;
   vendor_code: string | null;
   warehouse?: VendorWarehouse | null;
@@ -92,8 +92,8 @@ export interface VendorProfileDetail {
   vendor_category: string;
   is_company: boolean;
   company_type: string | null;
-  machine_count: number;
-  has_skills: boolean;
+  machine_count?: number;
+  has_skills?: boolean;
   onboarding_step: string;
   vendor_code: string | null;
 }

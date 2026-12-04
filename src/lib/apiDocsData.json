@@ -3026,9 +3026,9 @@
     "groupName": "5. Machinery & Fleet Management",
     "endpoints": [
       {
-        "id": "get--api-v1-rentals-vendor-fleet",
+        "id": "get--api-v1-rentals-vendor-fleet-",
         "method": "GET",
-        "path": "/api/v1/rentals/vendor/fleet",
+        "path": "/api/v1/rentals/vendor/fleet/",
         "summary": "List Fleet",
         "audiences": [
           "rental-vendor"

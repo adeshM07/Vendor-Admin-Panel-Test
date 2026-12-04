@@ -239,8 +239,12 @@ export default function VendorDetailPage() {
             <DetailField label="Category" value={profile.vendor_category} />
             <DetailField label="Company Format" value={profile.is_company ? "Company" : "Individual"} />
             <DetailField label="Company Structure" value={profile.company_type} />
-            <DetailField label="Registered Machines" value={String(profile.machine_count)} />
-            <DetailField label="Skills Offered" value={profile.has_skills ? "Yes" : "No"} />
+            {profile.machine_count !== undefined && (
+              <DetailField label="Registered Machines" value={String(profile.machine_count)} />
+            )}
+            {profile.has_skills !== undefined && (
+              <DetailField label="Skills Offered" value={profile.has_skills ? "Yes" : "No"} />
+            )}
             <DetailField label="Current Step" value={profile.onboarding_step} />
             <DetailField label="Vendor Code" value={profile.vendor_code} />
           </dl>

@@ -248,9 +248,11 @@ export default function VendorsListPage() {
                       {v.is_company ? (v.company_type ?? "Company") : "Individual"}
                     </span>
                   </td>
-                  <td className="text-center font-semibold text-slate-900">{v.machine_count}</td>
+                  <td className="text-center font-semibold text-slate-900">{v.machine_count ?? "—"}</td>
                   <td className="text-center">
-                    {v.has_skills ? (
+                    {v.has_skills === undefined ? (
+                      <span className="text-xs font-medium text-slate-400">—</span>
+                    ) : v.has_skills ? (
                       <span className="inline-flex rounded-md bg-amber-50 border border-amber-200/60 px-2 py-0.5 text-xs font-bold text-amber-700">
                         Yes
                       </span>
