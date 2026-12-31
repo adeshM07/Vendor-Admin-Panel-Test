@@ -23,12 +23,20 @@ export default function MaterialOrderCard({ order, onUpdated }: Props) {
           label: "Delivered",
         };
       case "dispatched":
+      case "out_for_delivery":
         return {
           pill: "bg-blue-50 text-blue-700 border-blue-200/80",
           dot: "bg-blue-500",
           label: "Out for Delivery",
         };
+      case "arrived_at_site":
+        return {
+          pill: "bg-blue-50 text-blue-700 border-blue-200/80",
+          dot: "bg-blue-500",
+          label: "Arrived at Site",
+        };
       case "ready":
+      case "material_ready_for_dispatch":
         return {
           pill: "bg-violet-50 text-violet-700 border-violet-200/80",
           dot: "bg-violet-500",
@@ -56,6 +64,7 @@ export default function MaterialOrderCard({ order, onUpdated }: Props) {
           label: "Order Placed",
         };
       case "cancelled":
+      case "payment_failed":
         return {
           pill: "bg-rose-50 text-rose-700 border-rose-200/80",
           dot: "bg-rose-500",

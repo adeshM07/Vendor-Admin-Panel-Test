@@ -286,10 +286,10 @@ export const deliveryApi = {
     }),
   rentalSkus: () =>
     request<RentalSkuOption[]>(`${FINANCE}/delivery/rental-skus`),
-  list: (vehicleTypeCode?: string, rentalSkuId?: number | null, status?: string) => {
+  list: (vehicleTypeCode?: string, rentalSkuId?: string | null, status?: string) => {
     const query = new URLSearchParams();
     if (vehicleTypeCode) query.set("vehicle_type_code", vehicleTypeCode);
-    if (rentalSkuId !== undefined && rentalSkuId !== null) query.set("rental_sku_id", String(rentalSkuId));
+    if (rentalSkuId) query.set("rental_sku_id", rentalSkuId);
     if (status) query.set("status", status);
     const suffix = query.toString() ? `?${query}` : "";
     return request<DeliveryRateCard[]>(`${FINANCE}/delivery/rate-cards${suffix}`);

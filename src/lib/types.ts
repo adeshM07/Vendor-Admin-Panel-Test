@@ -108,11 +108,11 @@ export interface CompanyDetail {
 
 export interface MachineDetail {
   id: string;
-  rental_sku_id?: number;
-  subcategory_id?: number;
-  sub_category_id?: number;
-  capacity_id?: number;
-  variant_id?: number;
+  rental_sku_id?: string;
+  subcategory_id?: string;
+  sub_category_id?: string;
+  capacity_id?: string;
+  variant_id?: string;
   registration_serial_no: string;
   status: string;
   rc_status: string;
@@ -131,9 +131,9 @@ export interface MachineDetail {
 
 export interface SkillDetail {
   id: string;
-  subcategory_id?: number;
-  rental_sub_category_id?: number;
-  capacity_id?: number;
+  subcategory_id?: string;
+  rental_sub_category_id?: string;
+  capacity_id?: string;
   status: string;
   rejection_reason: string | null;
   subcategory_name?: string | null;
@@ -216,18 +216,18 @@ export interface ReviewResult {
 }
 
 export interface MachineryVariant {
-  id: number;
+  id: string;
   label: string;
 }
 
 export interface MachineryCapacity {
-  id: number;
+  id: string;
   label: string;
   variants: MachineryVariant[];
 }
 
 export interface MachinerySubcategory {
-  id: number;
+  id: string;
   name: string;
   category_name: string;
   capacities: MachineryCapacity[];
@@ -529,7 +529,7 @@ export interface DeliveryCharge {
 }
 
 export interface RentalSkuOption {
-  id: number;
+  id: string;
   name: string;
   capacity?: string | null;
   sub_category_name?: string | null;
@@ -541,7 +541,7 @@ export interface DeliveryRateCard {
   name: string;
   version: number;
   vehicle_type_code: string | null;
-  rental_sku_id: number | null;
+  rental_sku_id: string | null;
   rental_sku_name?: string | null;
   min_total: number | null;
   max_total: number | null;
@@ -588,7 +588,7 @@ export interface DeliveryQuotePreview {
 
 export interface DeliveryPreviewRequest {
   vehicle_type_code: string;
-  rental_sku_id?: number | null;
+  rental_sku_id?: string | null;
   distance_km: number;
   order_value: number;
   weight_kg: number;

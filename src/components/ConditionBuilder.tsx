@@ -41,9 +41,15 @@ export function toRows(node: ConditionNode | undefined): ConditionRow[] {
   }));
 }
 
-export function toConditionNode(rows: ConditionRow[]): ConditionNode {
+export function toConditionNode(rows: ConditionRow[], fields: RuleField[] = []): ConditionNode {
   const usable = rows.filter((row) => row.field);
   if (usable.length === 0) return {};
+
+  const refKeys = new Set(
+    fields.filter((item) => item.data_type === "ref").map((item) => item.field_key)
+  );
+  const coerce = (field: string, raw: string): string | number =>
+    !refKeys.has(field) && raw !== "" && !Number.isNaN(Number(raw)) ? Number(raw) : raw;
 
   const leaves: ConditionLeaf[] = usable.map((row) => {
     if (NO_VALUE_OPS.has(row.op)) return { field: row.field, op: row.op };
@@ -52,11 +58,10 @@ export function toConditionNode(rows: ConditionRow[]): ConditionNode {
         .split(",")
         .map((part) => part.trim())
         .filter(Boolean)
-        .map((part) => (part !== "" && !Number.isNaN(Number(part)) ? Number(part) : part));
+        .map((part) => coerce(row.field, part));
       return { field: row.field, op: row.op, value: parts };
     }
-    const numeric = row.value !== "" && !Number.isNaN(Number(row.value));
-    return { field: row.field, op: row.op, value: numeric ? Number(row.value) : row.value };
+    return { field: row.field, op: row.op, value: coerce(row.field, row.value) };
   });
 
   return leaves.length === 1 ? leaves[0] : { all: leaves };

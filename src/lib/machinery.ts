@@ -9,9 +9,9 @@ export interface ResolvedMachinery {
 
 export function resolveMachinery(
   catalog: MachinerySubcategory[],
-  subcategoryId: number,
-  capacityId?: number | null,
-  variantId?: number | null
+  subcategoryId: string,
+  capacityId?: string | null,
+  variantId?: string | null
 ): ResolvedMachinery {
   if (!Array.isArray(catalog)) {
     return {

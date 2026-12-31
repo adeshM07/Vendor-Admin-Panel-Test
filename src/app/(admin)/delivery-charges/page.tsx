@@ -740,8 +740,8 @@ export default function DeliveryChargesPage() {
               hint="Link this delivery rate card to a specific machine model"
             >
               <Choice
-                value={draft.rental_sku_id ? String(draft.rental_sku_id) : ""}
-                options={["", ...skus.map((s) => String(s.id))]}
+                value={draft.rental_sku_id ?? ""}
+                options={["", ...skus.map((s) => s.id)]}
                 labels={[
                   "None / Not machine specific",
                   ...skus.map(
@@ -751,7 +751,7 @@ export default function DeliveryChargesPage() {
                       }`
                   ),
                 ]}
-                onChange={(v) => setDraft({ ...draft, rental_sku_id: v ? Number(v) : null })}
+                onChange={(v) => setDraft({ ...draft, rental_sku_id: v || null })}
               />
             </Field>
           </Row>

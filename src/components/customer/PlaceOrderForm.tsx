@@ -49,7 +49,7 @@ interface AttachmentRow {
   name: string;
   quantity: string;
   unitPrice: string;
-  skuAttachmentId: number | null;
+  skuAttachmentId: string | null;
 }
 
 const EMPTY: FormState = {
@@ -129,7 +129,7 @@ export default function PlaceOrderForm({
       return;
     }
     customerApi
-      .listSkuAttachments(Number(value))
+      .listSkuAttachments(value)
       .then(setCatalogue)
       .catch(() => setCatalogue([]));
   };
@@ -138,7 +138,7 @@ export default function PlaceOrderForm({
     setForm((prev) => ({ ...prev, [key]: value }));
 
   const sku = useMemo(
-    () => skus.find((s) => String(s.id) === form.skuId) ?? null,
+    () => skus.find((s) => s.id === form.skuId) ?? null,
     [skus, form.skuId]
   );
 
@@ -163,7 +163,7 @@ export default function PlaceOrderForm({
   const attachmentLines = useMemo(
     () =>
       attachments
-        .filter((row) => row.name.trim())
+        .filter((row) => row.name.trim() && row.skuAttachmentId)
         .map((row) => ({
           name: row.name.trim(),
           quantity: Math.max(1, Number(row.quantity) || 1),
@@ -244,7 +244,7 @@ export default function PlaceOrderForm({
     setError(null);
     try {
       const payload: PlaceOrderPayload = {
-        sku_id: Number(form.skuId),
+        sku_id: form.skuId,
         scheduled_start: toIso(form.start),
         scheduled_end: toIso(form.end),
         payment_method: form.paymentMethod,

@@ -287,7 +287,7 @@ export default function OperatorDetailPage() {
         <Section title={`Machine Skills & Licenses (${skills.length})`}>
           <div className="space-y-4">
             {skills.map((s) => {
-              const subcategoryId = s.subcategory_id ?? s.rental_sub_category_id ?? 0;
+              const subcategoryId = s.subcategory_id ?? s.rental_sub_category_id ?? "";
               const resolved = resolveMachinery(
                 catalog,
                 subcategoryId,

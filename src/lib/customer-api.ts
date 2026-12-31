@@ -62,7 +62,7 @@ export const customerApi = {
 
   listSkus: () => request<{ data: SkuOption[] }>("/skus").then((r) => r.data),
 
-  listSkuAttachments: (skuId: number) =>
+  listSkuAttachments: (skuId: string) =>
     request<{ data: SkuAttachment[] }>(`/skus/${skuId}/attachments`).then((r) => r.data),
 
   uploadSiteImage: (file: File) => {

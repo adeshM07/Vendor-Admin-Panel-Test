@@ -340,7 +340,7 @@ export default function VendorDetailPage() {
         <Section title={`Registered Fleet Machines (${machines.length})`}>
           <div className="space-y-6">
             {machines.map((m) => {
-              const subcategoryId = m.subcategory_id ?? m.sub_category_id ?? 0;
+              const subcategoryId = m.subcategory_id ?? m.sub_category_id ?? "";
               const resolved = resolveMachinery(
                 catalog,
                 subcategoryId,
@@ -486,7 +486,7 @@ export default function VendorDetailPage() {
         <Section title={`Registered Skills & Driving Licenses (${skills.length})`}>
           <div className="space-y-4">
             {skills.map((s) => {
-              const subcategoryId = s.subcategory_id ?? s.rental_sub_category_id ?? 0;
+              const subcategoryId = s.subcategory_id ?? s.rental_sub_category_id ?? "";
               const resolved = resolveMachinery(
                 catalog,
                 subcategoryId,

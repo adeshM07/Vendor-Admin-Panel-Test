@@ -108,8 +108,8 @@ export default function CampaignsPage() {
     ...draft,
     starts_at: new Date(draft.starts_at).toISOString(),
     total_budget: draft.total_budget || null,
-    audience: toConditionNode(audience),
-    metric_filter: toConditionNode(metricFilter),
+    audience: toConditionNode(audience, vocab?.audience_fields),
+    metric_filter: toConditionNode(metricFilter, vocab?.metric_filter_fields),
     tiers: draft.tiers.map((tier) => ({
       ...tier,
       label: tier.label || describeTier(tier, draft.metric),

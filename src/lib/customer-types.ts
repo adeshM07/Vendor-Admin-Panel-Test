@@ -23,7 +23,7 @@ export interface CustomerSession {
 }
 
 export interface SkuOption {
-  id: number;
+  id: string;
   name: string;
   capacity: string;
   base_price: number;
@@ -36,7 +36,7 @@ export interface SkuOption {
 }
 
 export interface SkuAttachment {
-  id: number;
+  id: string;
   name: string;
   price: number;
   description: string | null;
@@ -50,7 +50,7 @@ export interface OrderAttachment {
   quantity: number;
   unit_price: number;
   line_total: number;
-  sku_attachment_id: number | null;
+  sku_attachment_id: string | null;
 }
 
 export interface OrderAmounts {
@@ -91,7 +91,7 @@ export interface CustomerOrder {
   id: string;
   booking_number: string;
   status: string;
-  sku_id: number | null;
+  sku_id: string | null;
   sku_name: string;
   scheduled_start: string;
   scheduled_end: string;
@@ -124,11 +124,11 @@ export interface AttachmentInput {
   name: string;
   quantity: number;
   unit_price: number;
-  sku_attachment_id?: number | null;
+  sku_attachment_id?: string | null;
 }
 
 export interface PlaceOrderPayload {
-  sku_id: number;
+  sku_id: string;
   scheduled_start: string;
   scheduled_end: string;
   payment_method: "cod" | "juspay";

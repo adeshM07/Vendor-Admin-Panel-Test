@@ -101,7 +101,7 @@ export default function FeeRulesPage() {
     rate_value: draft.calc_method === "slab" ? null : draft.rate_value || "0",
     min_amount: draft.min_amount || null,
     max_amount: draft.max_amount || null,
-    conditions: toConditionNode(conditions),
+    conditions: toConditionNode(conditions, fields),
   });
 
   const run = async (action: () => Promise<unknown>, message: string) => {
